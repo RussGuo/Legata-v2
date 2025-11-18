@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legata Legal AI – Demo Experience</title>
+    <meta
+      name="description"
+      content="Interactive front-end demo for Legata Legal AI: legal Q&A and contract comparison."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body class="page-demo">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="logo">
+          <span class="logo-mark">L</span>
+          <span class="logo-text">Legata</span>
+        </a>
+        <nav class="site-nav">
+          <a href="./index.html#product" class="nav-link">Product</a>
+          <a href="./index.html#features" class="nav-link">Features</a>
+          <a href="./index.html#use-cases" class="nav-link">Use Cases</a>
+          <a href="./index.html#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="./demo.html" class="button button-ghost is-active">Demo</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="demo-main">
+      <section class="demo-intro">
+        <div class="container">
+          <div class="demo-intro-inner">
+            <div>
+              <h1>Legata Demo</h1>
+              <p>
+                This is a simulated front‑end demo. All answers, citations, and contract
+                diffs are mock examples and
+                <strong>no data is sent to any server</strong>.
+              </p>
+            </div>
+            <div class="demo-tab-switcher" role="tablist" aria-label="Demo modules">
+              <button
+                class="demo-tab active"
+                data-tab="qa"
+                role="tab"
+                aria-selected="true"
+              >
+                Legal Q&amp;A
+              </button>
+              <button
+                class="demo-tab"
+                data-tab="compare"
+                role="tab"
+                aria-selected="false"
+              >
+                Contract Comparison
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="container">
+          <div class="demo-modules">
+            <!-- Legal Q&A Module -->
+            <section
+              class="demo-module demo-module-active"
+              data-module="qa"
+              role="tabpanel"
+              aria-label="Legal Q&A"
+            >
+              <div class="demo-layout">
+                <aside class="panel panel-docs">
+                  <header class="panel-header">
+                    <div>
+                      <h2>Document Library</h2>
+                      <p class="panel-subtitle">
+                        Upload your own documents or load a sample NDA to explore Q&amp;A.
+                      </p>
+                    </div>
+                    <button class="button button-secondary" id="load-sample-docs">
+                      Load Sample Documents
+                    </button>
+                  </header>
+
+                  <div class="doc-panel-body">
+                    <div class="doc-list" id="doc-list" aria-label="Documents"></div>
+
+                    <div class="doc-upload">
+                      <label class="button button-ghost">
+                        <input
+                          type="file"
+                          id="doc-upload-input"
+                          accept=".txt,.md"
+                          multiple
+                          hidden
+                        />
+                        Upload Documents
+                      </label>
+                      <p class="doc-upload-hint">Text files (.txt, .md) only in this demo.</p>
+                      <p class="doc-error" id="doc-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="doc-preview" id="doc-preview" aria-label="Document preview">
+                      <div class="doc-preview-empty">
+                        <p class="empty-title">No document selected</p>
+                        <p class="empty-body">
+                          Upload a legal document or load a sample NDA to see a preview and
+                          start asking questions.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+
+                <section class="panel panel-qa">
+                  <header class="panel-header panel-header-compact">
+                    <div>
+                      <h2>Q&amp;A Conversation</h2>
+                      <p class="panel-subtitle">
+                        Ask questions about the selected document. Answers are simulated with
+                        realistic citations.
+                      </p>
+                    </div>
+                    <button class="icon-button" id="clear-conversation" title="Clear conversation">
+                      Clear
+                    </button>
+                  </header>
+
+                  <div class="qa-body">
+                    <div class="qa-empty-banner" id="qa-empty-banner">
+                      <p>
+                        Upload a document or load the sample NDA on the left to enable
+                        Q&amp;A.
+                      </p>
+                    </div>
+
+                    <div class="qa-conversation" id="qa-conversation" aria-live="polite">
+                      <!-- Messages will be injected here -->
+                    </div>
+
+                    <div class="qa-suggestions" id="qa-suggestions">
+                      <!-- Sample questions chips -->
+                    </div>
+                  </div>
+
+                  <div class="qa-input-bar">
+                    <textarea
+                      id="qa-input"
+                      rows="1"
+                      placeholder="Ask a question about your contract or policy…"
+                      disabled
+                    ></textarea>
+                    <button class="button button-primary" id="qa-send" disabled>Send</button>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <!-- Contract Comparison Module -->
+            <section
+              class="demo-module"
+              data-module="compare"
+              role="tabpanel"
+              aria-label="Contract Comparison"
+            >
+              <div class="compare-layout">
+                <header class="panel-header compare-toolbar">
+                  <div class="toolbar-left">
+                    <div class="toolbar-group">
+                      <label class="button button-ghost">
+                        <input
+                          type="file"
+                          id="compare-upload-a"
+                          accept=".txt,.md"
+                          hidden
+                        />
+                        Upload Original
+                      </label>
+                      <label class="button button-ghost">
+                        <input
+                          type="file"
+                          id="compare-upload-b"
+                          accept=".txt,.md"
+                          hidden
+                        />
+                        Upload Revised
+                      </label>
+                    </div>
+                    <div class="toolbar-group">
+                      <label class="field-label" for="sample-pair-select">Sample pair</label>
+                      <select id="sample-pair-select" class="select">
+                        <option value="">Choose sample contracts</option>
+                        <option value="nda-sample">Sample NDA v1 vs v2</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="toolbar-right">
+                    <button class="button button-secondary" id="toggle-show-changes">
+                      Show only changes
+                    </button>
+                    <button class="button button-ghost" disabled aria-disabled="true">
+                      Export report
+                    </button>
+                  </div>
+                </header>
+
+                <div class="compare-columns">
+                  <section class="panel panel-contract" aria-label="Original contract">
+                    <header class="panel-header panel-header-compact">
+                      <div>
+                        <h2>Original Contract (A)</h2>
+                        <p class="panel-subtitle">
+                          Text view only for uploaded contracts. Highlighted changes for sample
+                          pairs.
+                        </p>
+                      </div>
+                    </header>
+                    <div class="contract-body" id="contract-a-body">
+                      <div class="contract-empty">
+                        <p class="empty-title">No contract loaded</p>
+                        <p class="empty-body">
+                          Upload an original contract or choose the sample NDA pair above.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="panel panel-contract" aria-label="Revised contract">
+                    <header class="panel-header panel-header-compact">
+                      <div>
+                        <h2>Revised Contract (B)</h2>
+                        <p class="panel-subtitle">
+                          Changes are highlighted when a predefined sample pair is selected.
+                        </p>
+                      </div>
+                    </header>
+                    <div class="contract-body" id="contract-b-body">
+                      <div class="contract-empty">
+                        <p class="empty-title">No contract loaded</p>
+                        <p class="empty-body">
+                          Upload a revised contract or choose the sample NDA pair above.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <aside class="panel panel-summary" aria-label="Change summary">
+                    <header class="panel-header panel-header-compact">
+                      <div>
+                        <h2>Change Summary</h2>
+                        <p class="panel-subtitle">
+                          Click a summary item to jump to the corresponding clause in the
+                          contracts.
+                        </p>
+                      </div>
+                    </header>
+                    <div class="summary-body" id="summary-body">
+                      <div class="summary-empty">
+                        <p class="empty-title">No comparison active</p>
+                        <p class="empty-body">
+                          Select the sample NDA pair to see a three‑column diff with clause‑level
+                          summaries and risk tags.
+                        </p>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <span>© 2025 Legata</span>
+          <span class="footer-dot">•</span>
+          <span>Front‑end demo with mock data only</span>
+        </div>
+        <div class="footer-links">
+          <a href="#" aria-disabled="true">Privacy Policy</a>
+          <a href="#" aria-disabled="true">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+  </html>

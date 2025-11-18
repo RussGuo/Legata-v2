@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legata Legal AI – Demo</title>
+    <meta
+      name="description"
+      content="Legata Legal AI – AI-powered legal assistant for faster, safer contract work."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body class="page-landing">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="logo">
+          <span class="logo-mark">L</span>
+          <span class="logo-text">Legata</span>
+        </a>
+        <nav class="site-nav">
+          <a href="#product" class="nav-link">Product</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#use-cases" class="nav-link">Use Cases</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="./demo.html" class="button button-ghost">Try the Demo</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="product" data-animate>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">AI assistant for legal teams</p>
+            <h1>Faster, safer contract work with AI you can audit</h1>
+            <p class="hero-subtitle">
+              Legata helps legal and compliance teams review contracts and answer questions
+              with clear, citation‑backed reasoning.
+            </p>
+            <div class="hero-actions">
+              <a href="./demo.html" class="button button-primary">Try the Demo</a>
+              <a href="#features" class="button button-secondary">Learn More</a>
+            </div>
+            <div class="hero-metadata">
+              <div class="meta-item">
+                <span class="meta-label">Review speed</span>
+                <span class="meta-value">Up to 60% faster</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Answer transparency</span>
+                <span class="meta-value">Every answer cited</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Designed for</span>
+                <span class="meta-value">In‑house · Firms · Compliance</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card hero-card-main">
+              <div class="hero-card-header">
+                <span class="pill pill-soft">Legal Q&amp;A</span>
+                <span class="hero-status-dot"></span>
+              </div>
+              <div class="hero-chat">
+                <div class="hero-chat-row hero-chat-row-user">
+                  <div class="hero-chat-bubble">
+                    What is the term of this NDA and can either party terminate early?
+                  </div>
+                </div>
+                <div class="hero-chat-row hero-chat-row-assistant">
+                  <div class="hero-chat-bubble">
+                    The initial term is
+                    <strong>2 years</strong>, with automatic renewal unless either party gives
+                    <strong>30 days’ written notice</strong> before expiry.
+                    <div class="hero-citations">
+                      <span class="citation-chip">NDA §3 – Term</span>
+                      <span class="citation-chip">NDA §10 – Termination</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card hero-card-side">
+              <div class="hero-card-header">
+                <span class="pill pill-outline">Contract Comparison</span>
+              </div>
+              <ul class="hero-diff-list">
+                <li>
+                  <span class="diff-marker diff-added"></span>
+                  <span class="diff-text">Confidentiality term extended from 2 → 5 years</span>
+                </li>
+                <li>
+                  <span class="diff-marker diff-removed"></span>
+                  <span class="diff-text">Cap on indirect damages removed</span>
+                </li>
+                <li>
+                  <span class="diff-marker diff-changed"></span>
+                  <span class="diff-text">Notice period increased from 15 → 30 days</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features" data-animate>
+        <div class="container">
+          <header class="section-header">
+            <h2>Core capabilities for everyday legal work</h2>
+            <p>
+              Document‑grounded Q&amp;A and contract comparison, designed to replace manual review
+              with structured, traceable workflows.
+            </p>
+          </header>
+          <div class="feature-grid">
+            <article class="card feature-card">
+              <div class="card-icon">
+                <span class="icon-circle">Q&amp;A</span>
+              </div>
+              <h3>Document‑based Legal Q&amp;A</h3>
+              <p>
+                Upload contracts, ask questions in plain language, and get structured answers
+                linked to specific clauses.
+              </p>
+              <ul class="card-list">
+                <li>Citation‑backed answers</li>
+                <li>Clause‑level highlighting</li>
+                <li>Multi‑turn conversations</li>
+              </ul>
+            </article>
+
+            <article class="card feature-card">
+              <div class="card-icon">
+                <span class="icon-circle">Δ</span>
+              </div>
+              <h3>Contract Version Comparison</h3>
+              <p>
+                Compare versions side by side, with changes highlighted and summarized so you
+                can focus on judgment calls.
+              </p>
+              <ul class="card-list">
+                <li>Three‑column diff view</li>
+                <li>Clause‑level summaries</li>
+                <li>Risk‑tagged changes</li>
+              </ul>
+            </article>
+
+            <article class="card feature-card">
+              <div class="card-icon">
+                <span class="icon-circle">✓</span>
+              </div>
+              <h3>Compliance &amp; Auditability</h3>
+              <p>
+                Every answer traces back to source text so legal and compliance teams can see
+                the evidence behind each conclusion.
+              </p>
+              <ul class="card-list">
+                <li>Always‑on citations</li>
+                <li>Clear scope of analysis</li>
+                <li>Demo‑safe, front‑end only</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="use-cases" data-animate>
+        <div class="container">
+          <header class="section-header">
+            <h2>For legal, compliance, and contract teams</h2>
+            <p>
+              Legata supports in‑house teams, firms, and operations from first‑line review to
+              ongoing compliance work.
+            </p>
+          </header>
+
+          <div class="usecase-layout">
+            <div class="usecase-grid">
+              <article class="card usecase-card">
+                <h3>In‑house legal</h3>
+                <p class="usecase-pain">
+                  Clause‑by‑clause review is slow and hard to scale across business units.
+                </p>
+                <p class="usecase-solution">
+                  Legata surfaces key risks and changes so counsel can focus on strategy, not
+                  manual extraction.
+                </p>
+              </article>
+
+              <article class="card usecase-card">
+                <h3>Law firms</h3>
+                <p class="usecase-pain">
+                  Clients expect faster turnaround on complex agreements without sacrificing quality.
+                </p>
+                <p class="usecase-solution">
+                  Use Legata as a co‑pilot to surface changes, compare templates, and standardize
+                  review across matters.
+                </p>
+              </article>
+
+              <article class="card usecase-card">
+                <h3>Compliance &amp; risk</h3>
+                <p class="usecase-pain">
+                  Policies and contracts drift over time, creating gaps between commitments and
+                  reality.
+                </p>
+                <p class="usecase-solution">
+                  Quickly spot where new language introduces obligations or risk, with summaries
+                  that non‑lawyers can understand.
+                </p>
+              </article>
+
+              <article class="card usecase-card">
+                <h3>Contract operations</h3>
+                <p class="usecase-pain">
+                  Keeping templates aligned and tracking unusual deviations is still largely
+                  manual.
+                </p>
+                <p class="usecase-solution">
+                  Let Legata surface deviations from standard terms and generate summaries for
+                  approvals and playbooks.
+                </p>
+              </article>
+            </div>
+
+            <aside class="value-highlight card">
+              <h3>Business impact at a glance</h3>
+              <ul class="value-list">
+                <li>
+                  <span class="value-number">60%</span>
+                  <span class="value-label">Shorter contract review cycles</span>
+                </li>
+                <li>
+                  <span class="value-number">30–50%</span>
+                  <span class="value-label">Potential reduction in external counsel spend</span>
+                </li>
+                <li>
+                  <span class="value-number">100%</span>
+                  <span class="value-label">Answers backed by visible citations</span>
+                </li>
+              </ul>
+              <p class="value-footnote">
+                Figures are directional to illustrate potential impact and will vary by
+                organization.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" data-animate>
+        <div class="container">
+          <header class="section-header">
+            <h2>Experience Legata in action</h2>
+            <p>
+              This front‑end demo uses mock data only, giving you a realistic preview of
+              Legata’s workflows before any backend or models are wired up.
+            </p>
+          </header>
+
+          <div class="cta-panel card">
+            <div class="cta-text">
+              <h3>Ready to explore the demo?</h3>
+              <p>
+                Upload your own sample documents or start with a pre‑loaded NDA to see how
+                Legata handles Q&amp;A and contract comparison with traceable evidence.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a href="./demo.html" class="button button-primary">Open Demo Page</a>
+              <p class="cta-note">No data is sent to any server.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <span>© 2025 Legata</span>
+          <span class="footer-dot">•</span>
+          <span>AI‑powered assistant for legal and compliance teams</span>
+        </div>
+        <div class="footer-links">
+          <a href="#" aria-disabled="true">Privacy Policy</a>
+          <a href="#" aria-disabled="true">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+  </html>
